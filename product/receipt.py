@@ -6,10 +6,30 @@ from datetime import datetime
 
 _ID = re.compile(r"Mã đơn:\s*(DH-\d{3})\b")
 _DATE = re.compile(r"Ngày giao:\s*(\S+)")
+# Các dạng ngày gặp trên phiếu. Đầu ra LUÔN là ISO yyyy-mm-dd như hợp đồng anh_phieu đòi (B5).
+_DATE_FORMATS = ((re.compile(r"^\d{2}/\d{2}/\d{4}$"), "%d/%m/%Y"),
+                 (re.compile(r"^\d{2}-\d{2}-\d{4}$"), "%d-%m-%Y"),
+                 (re.compile(r"^\d{4}-\d{2}-\d{2}$"), "%Y-%m-%d"))
+
+
+def to_iso(raw: str) -> str | None:
+    """Chuẩn hoá chuỗi ngày về ISO; không đọc chắc được (nhoè, sai dạng, ngày không tồn tại) -> None."""
+    s = raw.strip().rstrip(".,;")
+    for rx, fmt in _DATE_FORMATS:
+        if rx.match(s):
+            try:
+                return datetime.strptime(s, fmt).date().isoformat()
+            except ValueError:
+                return None
+    return None
 
 
 def parse(blocks: list[dict]) -> dict:
-    """Trả slot theo hợp đồng anh_phieu (docs/CONTRACTS.md). """
+    """Trả slot theo hợp đồng anh_phieu (docs/CONTRACTS.md).
+
+    Ngày không đọc chắc được thì để None và ask_back = True (hỏi lại khách), không giữ chuỗi thô:
+    phần sau so ngày theo thứ tự từ điển nên chuỗi "dd-mm-yyyy" sẽ cho kết quả sai.
+    """
     out = {"order_id": None, "order_bbox": None, "delivered_date": None, "date_bbox": None,
            "raw_text": [b["text"] for b in blocks], "ask_back": False}
     for b in blocks:
@@ -18,13 +38,9 @@ def parse(blocks: list[dict]) -> dict:
             out["order_id"], out["order_bbox"] = m.group(1), list(b["bbox"])
         d = _DATE.search(b["text"])
         if d and out["delivered_date"] is None:
-            raw = d.group(1)
-            try:
-                value = datetime.strptime(raw, "%d/%m/%Y").date().isoformat()
-            except ValueError:
-                if "▒" in raw:
-                    continue
-                value = raw                      # giữ nguyên chuỗi gốc để không mất thông tin
+            value = to_iso(d.group(1))
+            if value is None:
+                continue
             out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
     out["ask_back"] = out["delivered_date"] is None
     return out
