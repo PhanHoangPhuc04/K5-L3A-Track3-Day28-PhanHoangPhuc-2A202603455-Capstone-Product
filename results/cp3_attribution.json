@@ -28,7 +28,7 @@
       "CHECKER": 0,
       "SENSE": 0,
       "CONTRACT": 3,
-      "KNOW": 12,
+      "KNOW": 0,
       "DECIDE": 17,
       "ACT": 0
     },
@@ -37,12 +37,11 @@
         "DECIDE": 12
       },
       "normal": {
-        "KNOW": 12,
         "CONTRACT": 3,
         "DECIDE": 5
       }
     },
-    "first_fix": "KNOW"
+    "first_fix": "DECIDE"
   },
   "fix_cost": {
     "CHECKER": 2,
