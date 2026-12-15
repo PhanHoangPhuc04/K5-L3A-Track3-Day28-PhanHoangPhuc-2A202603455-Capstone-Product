@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Phúc (làm cá nhân, fork cá nhân theo LMS)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): PHUC3455
+
+Bài làm cá nhân: một người kiêm cả 5 vai. MSHV chính thức là **2A202603455**; cột MSHV dưới đây chỉ ghi chữ số theo yêu cầu của `run.py` (bỏ chữ `A`, giống cách `python run.py slice` đọc MSHV), chữ số cuối vẫn là 5. Bảng có 3 dòng cho cùng một người để `run.py check CP0` / `submit-check` (đòi ≥ 3 dòng) đọc được đủ 5 vai.
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Phan Hoàng Phúc (MSHV 2A202603455, lớp L3A) | 2202603455 | P1, P3 | `starter/contracts.py`, `starter/attribution.py` |
+| Phan Hoàng Phúc (MSHV 2A202603455, lớp L3A) | 2202603455 | P2, P4 | `starter/full_chain.py`, `starter/compare.py`, sửa B1–B5 trong `product/*.py` |
+| Phan Hoàng Phúc (MSHV 2A202603455, lớp L3A) | 2202603455 | P5 | `starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md`, `REPORT.md`, giữ giờ và tag |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
@@ -15,6 +19,4 @@
 | P4 | Trưởng sửa sản phẩm | CP4 (125–170′) | `product/*.py`; mỗi lỗi một commit, chạy lại `all` sau mỗi lỗi |
 | P5 | Trưởng hồ sơ và demo, điều phối | CP0, CP5, CP6 | `starter/readiness.py`, `READINESS.md`, `DEMO_SCRIPT.md`; giữ giờ và tag |
 
-Nhóm 4 người: P2 kiêm P5. Nhóm 3 người: P1 kiêm P3, P2 kiêm P5. Ở CP4, cả nhóm cùng đọc bảng quy lỗi; P4 sửa, một người khác đọc lại diff trước khi commit.
-
-Điền tệp này trước phút 15. Cột MSHV chỉ ghi chữ số: `submit-check` dùng nó để tìm `submission/INDIVIDUAL/<MSHV>.md` của từng người, và chữ số cuối chọn lát cắt phân tích cá nhân.
+Làm một mình nên không có người thứ hai đọc lại diff ở CP4; thay vào đó mỗi lần sửa đều chạy lại `python run.py all` và test CP4 trước khi commit.
