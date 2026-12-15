@@ -34,7 +34,7 @@ Số từ `results/cp2_chain.json`, manifest `9c5cbc8f`, 40 ca × 3 seed (11/22/
 | Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 9,3545 | 6,1797 |
 | Độ trễ p50 / p95 (ms, mô phỏng) | 1190 / 2435 | 1883 / 2468 |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: mỗi phần v0 qua 19/26 ca hợp đồng (73%), nhưng trọn chuỗi chỉ 21/40 ca đạt cả 3 seed. Một lỗi ở đầu chuỗi (giọng nói đọc `DH-67` thay cho `DH-670`) làm cả ca trượt dù 4 phần sau đúng. pass@1 (0,5417) gần pass^3 (0,525) vì B1–B5 là lỗi tất định: ca hỏng thì hỏng ở cả 3 seed; chỉ phần model quên phần trăm mới đổi theo seed. Độ trễ p50 bản cuối cao hơn vì v0 dừng sớm ở `ASK_BACK` (không gọi model) với 11 ca đọc sai mã; bản cuối đi hết chuỗi.
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: cả năm phần v0 gộp lại giữ đúng 19/26 ca hợp đồng (73%), nhưng trọn chuỗi chỉ 21/40 ca đạt cả 3 seed. Một lỗi ở đầu chuỗi (giọng nói đọc `DH-67` thay cho `DH-670`) làm cả ca trượt dù 4 phần sau đúng. pass@1 (0,5417) gần pass^3 (0,525) vì B1–B5 là lỗi tất định: ca hỏng thì hỏng ở cả 3 seed; chỉ phần model quên phần trăm mới đổi theo seed. Độ trễ p50 bản cuối cao hơn vì v0 dừng sớm ở `ASK_BACK` (không gọi model) với 11 ca đọc sai mã; bản cuối đi hết chuỗi.
 
 ## 4. Quy lỗi (CP3)
 
